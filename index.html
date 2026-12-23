@@ -337,6 +337,35 @@ form .cta{grid-column:1/-1;width:100%;min-height:62px;font-size:.92rem}
   .steps:after{transform:none}
   .cta:hover{transform:none}
 }
+/* ---------- menos enfeite, mais foto ---------- */
+.confetti{display:none}
+.cta:before{display:none}
+.cta:hover{transform:translateY(-2px)}
+.trust{gap:6px 28px}
+.trust li{padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.trust li:before{content:none}
+/* ---------- salão panorâmico ---------- */
+.salao{position:relative;margin:0;background:var(--ink)}
+.salao img{width:100%;height:min(86vh,720px);object-fit:cover}
+.salao figcaption{position:absolute;left:0;right:0;bottom:0;padding:90px max(24px,calc((100% - 1192px)/2)) 34px;color:#fff;background:linear-gradient(transparent,rgba(21,8,8,.92))}
+.salao strong{display:block;font:500 clamp(2rem,4.4vw,3.6rem)/1.05 var(--serif);margin-bottom:6px}
+@media(max-width:700px){.salao img{height:420px}}
+/* ---------- minha festa ---------- */
+.cel{position:relative;display:grid;animation:cardIn .7s var(--ease) backwards;animation-delay:calc(var(--i,0)*.04s)}
+.cel.w2{grid-column:span 2}.cel.h2{grid-row:span 2}
+.cel .it{width:100%;height:100%;min-height:0;animation:none}
+.cel .it img{position:absolute;inset:0}
+.add{position:absolute;z-index:2;top:12px;right:12px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(233,211,164,.8);background:rgba(21,8,8,.78);color:#fff;font-weight:600;font-size:.82rem;cursor:pointer}
+.add[aria-pressed=true]{background:var(--champ);color:var(--ink)}
+.tray{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:45;width:min(720px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:18px;background:var(--wine-d);color:#fff;border:1px solid var(--gold);box-shadow:0 20px 40px -12px rgba(0,0,0,.6);translate:-50% 160%;visibility:hidden;transition:translate .4s var(--ease),visibility 0s .4s}
+.tray.on{translate:-50% 0;visibility:visible;transition:translate .4s var(--ease)}
+.tf{display:flex}.tf img{width:46px;height:46px;object-fit:cover;border-radius:50%;border:2px solid var(--champ);margin-left:-14px}.tf img:first-child{margin-left:0}
+.tray p{flex:1;font-weight:600;font-size:.92rem;line-height:1.3}
+.tray button{background:none;border:0;color:var(--champ);text-decoration:underline;cursor:pointer;min-height:44px}
+.tray .cta{min-height:46px;padding:0 20px}
+body.tem-festa .fab{display:none}
+body.tem-festa .ft{padding-bottom:110px}
+@media(max-width:560px){.tray{flex-wrap:wrap}.tray .cta{width:100%}.add{top:8px;right:8px;padding:0 11px;font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -369,7 +398,7 @@ form .cta{grid-column:1/-1;width:100%;min-height:62px;font-size:.92rem}
 <div class="wrap">
 <h1>Detalhes que viram lembranças.</h1>
 <p>Decoração e locação de peças de luxo para casamentos, festas de 15 anos, aniversários e eventos corporativos, com o estilo da sua celebração.</p>
-<div class="btns"><a class="cta cta-g" href="#orcamento">Solicitar orçamento <i>→</i></a><a class="cta cta-l" data-wa href="#"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-i"/></svg>Falar no WhatsApp</a></div>
+<div class="btns"><a class="cta cta-g" href="#catalogo">Montar minha festa</a><a class="cta cta-l" data-wa href="#"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-i"/></svg>Falar no WhatsApp</a></div>
 <ul class="trust" aria-label="Diferenciais"><li>Locação e decoração de luxo</li><li>Montagem no local</li><li>Resposta rápida no WhatsApp</li></ul>
 </div></section>
 
@@ -379,9 +408,11 @@ form .cta{grid-column:1/-1;width:100%;min-height:62px;font-size:.92rem}
 <div class="cols rv"><div class="list" id="list"></div><div class="pv"><img id="pvi" alt=""><video id="pvv" muted loop playsinline preload="none" poster="poster.jpeg" aria-hidden="true"></video></div></div>
 </div></section>
 
+<figure class="salao"><img src="15anos-3.jpeg" alt="Salão decorado em azul royal e dourado, com bolo de vários andares e rosas vermelhas" loading="lazy"><figcaption><strong>Um salão inteiro, não só a mesa.</strong> Azul royal, dourado e rosas vermelhas.</figcaption></figure>
+
 <section class="sd" id="catalogo"><div class="wrap">
 <h2 class="rv">Catálogo</h2>
-<p class="lead rv">Inspirações de decoração e locação para o seu evento. Abra uma peça para ver detalhes e pedir o orçamento.</p>
+<p class="lead rv">Monte a sua festa: toque em “Quero esta” nas decorações que você gostou e envie tudo de uma vez pelo WhatsApp.</p>
 <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
 <div class="lk" id="lk"></div>
 </div></section>
@@ -431,6 +462,7 @@ form .cta{grid-column:1/-1;width:100%;min-height:62px;font-size:.92rem}
 </form></div></section>
 </main>
 <footer class="ft">Dutra Festa · Decoração de Festas · WhatsApp (21) 98781-4539</footer>
+<aside class="tray" id="tray" aria-label="Minha festa"><div class="tf" id="tf"></div><p id="tn" role="status"></p><button type="button" id="tl">Limpar</button><a class="cta cta-w" id="tw" href="#" target="_blank" rel="noopener">Pedir orçamento</a></aside>
 <a class="fab" data-wa href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-i"/></svg></a>
 
 <div class="md" id="md" role="dialog" aria-modal="true" aria-label="Detalhes da decoração"><div class="pn"><img id="mi" alt=""><div class="tx"><small id="mc"></small><h3 id="mn2"></h3><p id="mt"></p><div class="th" id="th"></div><a class="cta cta-g" id="mw" target="_blank" rel="noopener" href="#" style="align-self:flex-start;margin-top:8px">Tenho interesse <i>→</i></a></div></div></div>
@@ -461,6 +493,11 @@ let ITEMS=[
 {k:"q9",n:"Mesa de 15 Anos Dourada com Doces",c:"15 Anos",f:["q15"],d:"Mesa de doces com bandejas ornamentadas, arranjos florais em tons de rosa e dourado e lembrancinhas personalizadas."},
 {k:"jardim",n:"Festa Rei Leão na Savana",c:"Infantil",f:["inf"],d:"Painel temático em tons de pôr do sol, bolo de 4 andares, mesa de doces, personagens em tamanho grande e mesa de vime."},
 {k:"t5",n:"Festa Branca de Neve Vermelho e Dourado",c:"Infantil",f:["inf"],z:"w2",d:"Painel redondo, arranjos de rosas vermelhas, bolo, doces em suportes de acrílico e arco de balões vermelhos e dourados."}];
+IMG.f1="./festa.jpeg";IMG.u1="./infantilj3.jpeg";IMG.r1="./15anos-44.jpg";
+ITEMS.push(
+{k:"f1",n:"Jardim Florido com Mesa Azul",c:"Casamentos",f:["cas"],d:"Painel de flores, mesa dourada, peças em azul e gaiolas decorativas."},
+{k:"r1",n:"Bolo Dourado com Torre e Flores",c:"15 Anos",f:["q15"],d:"Bolo de vários andares com detalhes dourados, flores e cenário azul."},
+{k:"u1",n:"Festa Unicórnio em Tons Pastel",c:"Infantil",f:["inf"],d:"Arco de balões coloridos, cortinas claras, mesa com saia de tule rosa e bolo de unicórnio."});
 const VID="Unicorn_birthday_party_setup_20261012000139.mp4";
 let COLS=[["cas","Casamentos","w1","Palcos, mesas e arranjos florais para a cerimônia e a recepção."],["q15","15 Anos","q1","Balões, flores e mesas de doces para a festa de debutante."],["inf","Infantil","jardim","Balões, painéis e mesas cheias de personalidade.",VID]];
 COLS.find(c=>c[0]==="cas").push("Rack_focus_reveals_wedding_cake_20261012011545.mp4");
@@ -493,7 +530,16 @@ $("#list").onclick=e=>{const b=e.target.closest(".ci");if(!b)return;prev(b);filt
 /* catálogo */
 let filtro="all";
 function chips(){$("#chips").innerHTML=CATS.map(([k,n])=>`<button class="chip" aria-pressed="${k==filtro}" data-c="${k}">${n}</button>`).join("")}
-function lk(){$("#lk").innerHTML=ITEMS.map((i,x)=>[i,x]).filter(([i])=>filtro=="all"||i.f.includes(filtro)).map(([i,x],n)=>`<button class="it ${i.z||""}" style="--i:${n}" data-x="${x}"><img src="${IMG[i.k]}" alt="${i.n}" loading="lazy"><div class="cp"><small>${i.c}</small><b>${i.n}</b><span>Ver detalhes →</span></div></button>`).join("")}
+function lk(){$("#lk").innerHTML=ITEMS.map((i,x)=>[i,x]).filter(([i])=>filtro=="all"||i.f.includes(filtro)).map(([i,x],n)=>`<div class="cel ${i.z||""}" style="--i:${n}"><button class="it" data-x="${x}"><img src="${IMG[i.k]}" alt="${i.n}" loading="lazy"><div class="cp"><small>${i.c}</small><b>${i.n}</b></div></button><button class="add" data-add="${i.k}" aria-pressed="${sel.has(i.k)}" aria-label="Escolher ${i.n}">${sel.has(i.k)?"Na minha festa ✓":"Quero esta"}</button></div>`).join("")}
+/* minha festa: peças escolhidas pelo visitante */
+const sel=new Set();
+const nomes=()=>ITEMS.filter(i=>sel.has(i.k));
+function bandeja(){const l=nomes(),t=$("#tray");t.classList.toggle("on",l.length>0);document.body.classList.toggle("tem-festa",l.length>0);
+$("#tf").innerHTML=l.slice(-4).map(i=>`<img src="${IMG[i.k]}" alt="">`).join("");
+$("#tn").textContent=l.length==1?"1 peça na sua festa":`${l.length} peças na sua festa`;
+$("#tw").href=wa("Olá! Montei minha festa no site e quero um orçamento com estas peças:\n\n"+l.map(i=>`- ${i.n} (${i.c})`).join("\n"))}
+$("#lk").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const k=b.dataset.add;sel.has(k)?sel.delete(k):sel.add(k);const on=sel.has(k);b.setAttribute("aria-pressed",on);b.textContent=on?"Na minha festa ✓":"Quero esta";bandeja()});
+$("#tl").onclick=()=>{sel.clear();lk();bandeja()};
 $("#chips").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;filtro=b.dataset.c;chips();lk();$(`#chips [data-c="${filtro}"]`).focus()};
 chips();lk();
 
@@ -516,12 +562,12 @@ $("#th").onclick=e=>{const b=e.target.closest("[data-y]");if(b)det(+b.dataset.y)
 $("#xx").onclick=fim;md.onclick=e=>{if(e.target===md)fim()};
 
 /* galeria e lightbox */
-const GAL=["w1","w2","w3","w4","q1","t5","jardim","q2","q3","q4","q5","q6","q7","q8","q9"].filter(k=>!OK.size||OK.has(IMG[k]));
+const GAL=["w1","w2","w3","w4","q1","t5","jardim","q2","q3","q4","q5","q6","q7","q8","q9","f1","r1","u1"].filter(k=>!OK.size||OK.has(IMG[k]));
 const GAL_ALT=Object.fromEntries(ITEMS.map(i=>[i.k,i.n]));
 const GAL_VIDEOS=[["hero.mp4","Vídeo de decoração Dutra Festa"],["Unicorn_birthday_party_setup_20261012000139.mp4","Festa infantil Unicorn Birthday"],["Birthday_party_table_with_cake_20261012003714.mp4","Mesa de aniversário com bolo"]];
 GAL_VIDEOS.push(["Dessert_table_at_luxury_event_20261012010516.mp4","Mesa de sobremesas em evento de luxo"]);
 GAL_VIDEOS.push(["Rack_focus_reveals_wedding_cake_20261012011545.mp4","Bolo de casamento em destaque"]);
-GAL_VIDEOS.forEach(([src,title])=>setTimeout(()=>{const i=GAL.length;GAL.push(`video:${src}`);$("#gal").insertAdjacentHTML("beforeend",`<button data-g="${i}" aria-label="Reproduzir ${title}"><video src="${src}" poster="poster.jpeg" muted loop playsinline preload="metadata" aria-hidden="true"></video></button>`);gvio.observe($("#gal").lastElementChild.querySelector("video"))},0));
+GAL_VIDEOS.forEach(([src,title])=>setTimeout(()=>{const i=GAL.length;GAL.push(`video:${src}`);$("#gal").insertAdjacentHTML("beforeend",`<button data-g="${i}" aria-label="Reproduzir ${title}"><video src="${src}" poster="capa-video-${GAL_VIDEOS.findIndex(v=>v[0]===src)+1}.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></button>`);gvio.observe($("#gal").lastElementChild.querySelector("video"))},0));
 const gvio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.2});$$("#gal video").forEach(v=>gvio.observe(v));
 $("#gal").innerHTML=GAL.map((k,i)=>`<button data-g="${i}" aria-label="Ampliar foto"><img src="${IMG[k]}" alt="${GAL_ALT[k]||'Decoração de festa Dutra Festa'}" loading="lazy"></button>`).join("");
 const lb=$("#lb"),li=lb.querySelector("img"),lv=lb.querySelector("video"),cap=lb.querySelector("figcaption");let cur=0,lfl=null;
@@ -541,7 +587,7 @@ lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Mat
 /* formulário -> WhatsApp */
 $("#fm").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
 const dt=f.data?f.data.split("-").reverse().join("/"):"";
-const L=[["Nome",f.nome],["WhatsApp",f.zap],["Tipo de evento",f.tipo],["Data estimada",dt],["Detalhes",f.obs]].filter(x=>x[1]).map(x=>`${x[0]}: ${x[1]}`);
+const L=[["Nome",f.nome],["WhatsApp",f.zap],["Tipo de evento",f.tipo],["Data estimada",dt],["Peças escolhidas",nomes().map(i=>i.n).join(", ")],["Detalhes",f.obs]].filter(x=>x[1]).map(x=>`${x[0]}: ${x[1]}`);
 window.open(wa("Olá! Gostaria de solicitar um orçamento de decoração.\n\n"+L.join("\n")),"_blank")};
 
 }
